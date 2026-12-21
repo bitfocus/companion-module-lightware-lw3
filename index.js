@@ -54,7 +54,7 @@ class instance extends InstanceBase {
 			this.socket.destroy()
 		}
 
-		this.debug('destroy', this.id)
+		this.log('debug', 'destroy')
 	}
 
 	async init(config) {
@@ -905,7 +905,7 @@ class instance extends InstanceBase {
 		}
 	}
 
-	updateConfig(config) {
+	async configUpdated(config) {
 		let resetConnection = false
 
 		if (this.config.host != config.host) {
